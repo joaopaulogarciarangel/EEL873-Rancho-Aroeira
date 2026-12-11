@@ -162,9 +162,17 @@ const CHAVE_SESSAO = PREFIXO + 'sessao';
 type Sessao = { access_token: string; user: { id: string; email: string } };
 const ouvintesAuth = new Set<(ev: string, s: Sessao | null) => void>();
 
+const CHAVE_SAIU = PREFIXO + 'saiu';
+const SESSAO_DEMO: Sessao = { access_token: 'demo', user: { id: 'demo', email: 'demonstracao@prototipo' } };
+
+/** Protótipo: já começa logado, para as telas internas abrirem direto. "Sair" leva ao login. */
 function sessaoGuardada(): Sessao | null {
   if (!isBrowser) return null;
-  try { return JSON.parse(localStorage.getItem(CHAVE_SESSAO) || 'null'); } catch { return null; }
+  try {
+    const s = JSON.parse(localStorage.getItem(CHAVE_SESSAO) || 'null');
+    if (s) return s;
+    return localStorage.getItem(CHAVE_SAIU) ? null : SESSAO_DEMO;
+  } catch { return SESSAO_DEMO; }
 }
 
 const auth = {
@@ -177,12 +185,12 @@ const auth = {
   /** Protótipo: qualquer e-mail e senha entram. */
   async signInWithPassword({ email }: { email: string; password: string }) {
     const s: Sessao = { access_token: 'demo', user: { id: 'demo', email: email || 'demo@exemplo.com' } };
-    try { localStorage.setItem(CHAVE_SESSAO, JSON.stringify(s)); } catch { /* */ }
+    try { localStorage.setItem(CHAVE_SESSAO, JSON.stringify(s)); localStorage.removeItem(CHAVE_SAIU); } catch { /* */ }
     ouvintesAuth.forEach((cb) => cb('SIGNED_IN', s));
     return { data: { session: s, user: s.user }, error: null };
   },
   async signOut() {
-    try { localStorage.removeItem(CHAVE_SESSAO); } catch { /* */ }
+    try { localStorage.removeItem(CHAVE_SESSAO); localStorage.setItem(CHAVE_SAIU, '1'); } catch { /* */ }
     ouvintesAuth.forEach((cb) => cb('SIGNED_OUT', null));
     return { error: null };
   },

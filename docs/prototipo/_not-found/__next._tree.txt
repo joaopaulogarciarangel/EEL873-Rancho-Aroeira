@@ -1,2 +1,2 @@
-:HL["/EEL873-Rancho-Aroeira/prototipo/_next/static/chunks/0ay-2adg4x9zk.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"yvZ5y2s5AeRuyt-RczqSA"}
+:HL["/EEL873-Rancho-Aroeira/prototipo/_next/static/chunks/0il4kq4y_-eb3.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"M8vJki-ChNgFMQjaLM_Xn"}

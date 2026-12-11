@@ -31,7 +31,7 @@ blockquote,table{background:#29211c}th{background:#3a2c23}th,td,hr{border-color:
 </tr>
 <tr>
 <td><strong>Protótipo navegável (esboço)</strong></td>
-<td><strong><a href="https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/">https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/</a></strong></td>
+<td><strong><a href="https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/">https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/</a></strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -1079,8 +1079,8 @@ blockquote,table{background:#29211c}th{background:#3a2c23}th,td,hr{border-color:
 <p><strong>Orçamento no término (BAC): R$ 18.000,00</strong> — a linha de base de custo para o gerenciamento do valor agregado (EVM). As tabelas completas de rede, cronograma, recursos e custos por atividade estão em <a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/planejamento.md">planejamento.md</a>.</p>
 <hr />
 <h2>9. Protótipo navegável (esboço do sistema)</h2>
-<p>Para validar as telas com o proprietário e a equipe antes da implementação completa, o grupo montou um <strong>protótipo navegável</strong> com as interfaces de todos os perfis. Ele roda inteiramente no navegador, publicado no GitHub Pages:</p>
-<p><strong>https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/</strong></p>
+<p>Para validar as telas com o proprietário e a equipe antes da implementação completa, o grupo montou um <strong>protótipo navegável</strong> com as interfaces de todos os perfis — não só o site público, mas também as telas internas de <strong>garçom, cozinha e gerência</strong>. Ele roda inteiramente no navegador, publicado no GitHub Pages, com exemplos de pedidos, vendas, estoque e lançamentos já carregados:</p>
+<p><strong>https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/</strong> — página de entrada com um cartão para cada perfil.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1116,15 +1116,15 @@ blockquote,table{background:#29211c}th{background:#3a2c23}th,td,hr{border-color:
 <td><a href="https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/cozinha/">/prototipo/cozinha/</a></td>
 </tr>
 <tr>
-<td>Painel do gestor (operação ao vivo, caixa, histórico, estoque, financeiro, recados)</td>
-<td>Proprietário</td>
-<td>Acompanhar operação, consultar indicadores, exportar histórico, gerenciar estoque</td>
-<td><a href="https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/admin/login/">/prototipo/admin/login/</a></td>
+<td>Painel do gestor (indicadores, operação ao vivo, caixa, histórico, estoque, financeiro, recados)</td>
+<td>Proprietário (gerência)</td>
+<td>Acompanhar operação, consultar indicadores, exportar histórico, gerenciar estoque, distribuir taxa de serviço</td>
+<td><a href="https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/admin/dashboard/">/prototipo/admin/dashboard/</a></td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Como usar.</strong> O botão <strong>"Protótipo ▸ telas"</strong>, no canto inferior direito, leva a cada perfil. Nos logins, qualquer e-mail e senha entram; o PIN da área financeira do painel é <strong>1234</strong>. Abrindo o app do garçom e o monitor da cozinha em <strong>abas diferentes do mesmo navegador</strong>, um pedido lançado no garçom aparece na cozinha em tempo real. O botão "Reiniciar dados de exemplo" volta ao estado inicial.</p>
-<p><strong>O que é simulado.</strong> No protótipo não há servidor: o banco de dados e as rotas da aplicação são simulados no próprio navegador (<code>localStorage</code>), com <strong>dados fictícios</strong> de vendas, estoque e recados gerados aleatoriamente. A entrada na mesa é feita pelo endereço <code>?mesa=N</code>, no lugar do QR code assinado da versão final, e o <strong>pedido por voz</strong> ainda não está disponível nesta versão.</p>
+<p><strong>Como usar.</strong> As telas internas já abrem logadas, e o botão <strong>"Protótipo ▸ telas"</strong>, no canto inferior direito, leva a cada perfil. Depois de "Sair", qualquer e-mail e senha entram; o PIN da área financeira do painel é <strong>1234</strong>. Abrindo o app do garçom e o monitor da cozinha em <strong>abas diferentes do mesmo navegador</strong>, um pedido lançado no garçom aparece na cozinha em tempo real. O botão "Reiniciar dados de exemplo" volta ao estado inicial.</p>
+<p><strong>O que é simulado.</strong> No protótipo não há servidor: o banco de dados e as rotas da aplicação são simulados no próprio navegador (<code>localStorage</code>), com <strong>dados fictícios</strong>: pedidos em andamento em seis mesas, cerca de 45 dias de vendas (inclusive as do dia), estoque, comissões, lançamentos financeiros e recados, gerados para a demonstração. A entrada na mesa é feita pelo endereço <code>?mesa=N</code>, no lugar do QR code assinado da versão final, e o <strong>pedido por voz</strong> ainda não está disponível nesta versão.</p>
 <p><strong>Tecnologia.</strong> Next.js (React + TypeScript) e Tailwind CSS, exportados como site estático. A arquitetura prevista para a versão final mantém as mesmas telas e troca a camada simulada (<code>prototipo/lib/supabase.ts</code> e <code>prototipo/lib/api-simulada.ts</code>) pelo banco de dados em nuvem e pelas rotas no servidor. O código está na pasta <a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/tree/main/prototipo"><code>prototipo/</code></a> do repositório.</p>
 <hr />
 <h2>10. Conclusão e próximos passos</h2>

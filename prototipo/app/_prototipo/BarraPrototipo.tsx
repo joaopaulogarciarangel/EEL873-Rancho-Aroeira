@@ -3,25 +3,29 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { instalarApiSimulada } from '@/lib/api-simulada';
-import { bancoDemo, supabase } from '@/lib/supabase';
+import { bancoDemo } from '@/lib/supabase';
 
 // Instala o servidor simulado antes de qualquer tela pedir dados.
 instalarApiSimulada();
+// Protótipo: área financeira do painel já destrancada nesta aba (o PIN é 1234).
+if (typeof window !== 'undefined') {
+  try { if (!sessionStorage.getItem('gestor_pin_ok')) sessionStorage.setItem('gestor_pin_ok', '1'); } catch { /* */ }
+}
 
 const TELAS = [
+  { href: '/sistema/', rotulo: 'Início do sistema (todas as telas)' },
   { href: '/', rotulo: 'Site público' },
   { href: '/cardapio/?mesa=7', rotulo: 'Cliente na mesa 7 (QR code)' },
   { href: '/garcom/', rotulo: 'App do garçom' },
   { href: '/cozinha/', rotulo: 'Monitor da cozinha' },
-  { href: '/admin/login/', rotulo: 'Painel do gestor' },
+  { href: '/admin/dashboard/', rotulo: 'Painel do gestor (gerência)' },
 ];
 
 /** Menu fixo do protótipo: atalhos para cada perfil e reinício dos dados de exemplo. */
 export default function BarraPrototipo() {
   const [aberto, setAberto] = useState(false);
 
-  const reiniciar = async () => {
-    await supabase.auth.signOut();
+  const reiniciar = () => {
     bancoDemo.reiniciar();
     try { sessionStorage.clear(); } catch { /* */ }
     window.location.href = (process.env.NEXT_PUBLIC_BASE_PATH ?? '') + '/';
@@ -35,7 +39,7 @@ export default function BarraPrototipo() {
           <strong style={{ display: 'block', marginBottom: 4 }}>Protótipo — EEL873 · Grupo F</strong>
           <p style={{ margin: '0 0 10px', fontSize: 12, lineHeight: 1.4, color: '#6b5444' }}>
             Esboço navegável do sistema. Dados fictícios, salvos só neste navegador.
-            Nos logins, qualquer e-mail e senha entram; o PIN da área financeira é 1234. Abra garçom e cozinha em abas
+            As telas internas já abrem logadas; depois de “Sair”, qualquer e-mail e senha entram. PIN da área financeira: 1234. Abra garçom e cozinha em abas
             diferentes para ver o pedido chegar.
           </p>
           {TELAS.map((t) => (

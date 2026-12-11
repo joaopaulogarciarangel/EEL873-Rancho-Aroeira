@@ -7,7 +7,7 @@
 |---|---|
 | Repositório | https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira |
 | Página do projeto | https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/ |
-| **Protótipo navegável (esboço)** | **https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/** |
+| **Protótipo navegável (esboço)** | **https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/** |
 
 ## Sumário
 
@@ -372,9 +372,9 @@ Recursos de trabalho (desenvolvedores do grupo e tempo do proprietário), materi
 
 ## 9. Protótipo navegável (esboço do sistema)
 
-Para validar as telas com o proprietário e a equipe antes da implementação completa, o grupo montou um **protótipo navegável** com as interfaces de todos os perfis. Ele roda inteiramente no navegador, publicado no GitHub Pages:
+Para validar as telas com o proprietário e a equipe antes da implementação completa, o grupo montou um **protótipo navegável** com as interfaces de todos os perfis — não só o site público, mas também as telas internas de **garçom, cozinha e gerência**. Ele roda inteiramente no navegador, publicado no GitHub Pages, com exemplos de pedidos, vendas, estoque e lançamentos já carregados:
 
-**https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/**
+**https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/** — página de entrada com um cartão para cada perfil.
 
 | Tela | Perfil | Caso de uso relacionado | Endereço |
 |---|---|---|---|
@@ -382,11 +382,11 @@ Para validar as telas com o proprietário e a equipe antes da implementação co
 | Cardápio da mesa (via QR code) | Cliente do salão | UC01 — Pedir pela Mesa | [/prototipo/cardapio/?mesa=7](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/cardapio/?mesa=7) |
 | App do garçom | Garçom | UC02 — Lançar Pedido da Mesa; UC03 — Fechar Conta | [/prototipo/garcom/](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/garcom/) |
 | Monitor da cozinha | Cozinheiro | Acompanhar pedidos da cozinha; marcar pedido como pronto | [/prototipo/cozinha/](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/cozinha/) |
-| Painel do gestor (operação ao vivo, caixa, histórico, estoque, financeiro, recados) | Proprietário | Acompanhar operação, consultar indicadores, exportar histórico, gerenciar estoque | [/prototipo/admin/login/](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/admin/login/) |
+| Painel do gestor (indicadores, operação ao vivo, caixa, histórico, estoque, financeiro, recados) | Proprietário (gerência) | Acompanhar operação, consultar indicadores, exportar histórico, gerenciar estoque, distribuir taxa de serviço | [/prototipo/admin/dashboard/](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/admin/dashboard/) |
 
-**Como usar.** O botão **"Protótipo ▸ telas"**, no canto inferior direito, leva a cada perfil. Nos logins, qualquer e-mail e senha entram; o PIN da área financeira do painel é **1234**. Abrindo o app do garçom e o monitor da cozinha em **abas diferentes do mesmo navegador**, um pedido lançado no garçom aparece na cozinha em tempo real. O botão "Reiniciar dados de exemplo" volta ao estado inicial.
+**Como usar.** As telas internas já abrem logadas, e o botão **"Protótipo ▸ telas"**, no canto inferior direito, leva a cada perfil. Depois de "Sair", qualquer e-mail e senha entram; o PIN da área financeira do painel é **1234**. Abrindo o app do garçom e o monitor da cozinha em **abas diferentes do mesmo navegador**, um pedido lançado no garçom aparece na cozinha em tempo real. O botão "Reiniciar dados de exemplo" volta ao estado inicial.
 
-**O que é simulado.** No protótipo não há servidor: o banco de dados e as rotas da aplicação são simulados no próprio navegador (`localStorage`), com **dados fictícios** de vendas, estoque e recados gerados aleatoriamente. A entrada na mesa é feita pelo endereço `?mesa=N`, no lugar do QR code assinado da versão final, e o **pedido por voz** ainda não está disponível nesta versão.
+**O que é simulado.** No protótipo não há servidor: o banco de dados e as rotas da aplicação são simulados no próprio navegador (`localStorage`), com **dados fictícios**: pedidos em andamento em seis mesas, cerca de 45 dias de vendas (inclusive as do dia), estoque, comissões, lançamentos financeiros e recados, gerados para a demonstração. A entrada na mesa é feita pelo endereço `?mesa=N`, no lugar do QR code assinado da versão final, e o **pedido por voz** ainda não está disponível nesta versão.
 
 **Tecnologia.** Next.js (React + TypeScript) e Tailwind CSS, exportados como site estático. A arquitetura prevista para a versão final mantém as mesmas telas e troca a camada simulada (`prototipo/lib/supabase.ts` e `prototipo/lib/api-simulada.ts`) pelo banco de dados em nuvem e pelas rotas no servidor. O código está na pasta [`prototipo/`](https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/tree/main/prototipo) do repositório.
 
