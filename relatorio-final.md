@@ -3,11 +3,15 @@
 **EEL873 — Engenharia de Software · Escola Politécnica da UFRJ · 2026/2**
 **Grupo F:** João Paulo Garcia · Gabriel dos Santos Percu Saldanha · Henrique Gebara · Danilo Santiago Baptista
 
+> ### ▶ Protótipo navegável do sistema
+> **[https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/)**
+> Telas de garçom, cozinha, gerência, cardápio da mesa e site público, com dados de exemplo. Abre direto, sem login.
+
 | | |
 |---|---|
+| **Protótipo navegável** | **[https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/)** |
 | Repositório | https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira |
 | Página do projeto | https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/ |
-| **Protótipo navegável (esboço)** | **https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/** |
 
 ## Sumário
 
@@ -28,7 +32,7 @@
 
 Este relatório reúne, em um só documento, tudo o que o Grupo F produziu ao longo da disciplina para o projeto da cadeira: um **sistema de gestão para o Rancho Aroeira**, quiosque de churrascaria à beira da BR-356 (km 174, Curva de Grussaí, São João da Barra/RJ), especializado em carnes servidas na pedra, que abre só no almoço de sexta a domingo e tem 15 mesas.
 
-O trabalho seguiu a ordem das entregas da disciplina — da descrição informal ao planejamento do projeto — e termina com um **protótipo navegável das telas**, publicado no GitHub Pages, que serve de esboço para a implementação. Cada seção resume uma entrega e aponta para o material completo no repositório.
+O trabalho seguiu a ordem das entregas da disciplina — da descrição informal ao planejamento do projeto — e termina com um **protótipo navegável das telas**, publicado no GitHub Pages (https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/), que serve de esboço para a implementação. Cada seção resume uma entrega e aponta para o material completo no repositório.
 
 | # | Entrega da disciplina | Material completo |
 |---|---|---|
@@ -39,7 +43,7 @@ O trabalho seguiu a ordem das entregas da disciplina — da descrição informal
 | 5 | Histórias do usuário | Planilha de histórias (26 histórias) — resumo na seção 6 |
 | 6 | Casos de uso | [casos-de-uso.md](https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/casos-de-uso.md) |
 | 7 | Gestão de projeto | [planejamento.md](https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/planejamento.md) |
-| — | Protótipo navegável | [https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/) · código em [`prototipo/`](https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/tree/main/prototipo) |
+| — | **Protótipo navegável** | **[https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/)** · código em [`prototipo/`](https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/tree/main/prototipo) |
 
 ---
 
@@ -374,7 +378,7 @@ Recursos de trabalho (desenvolvedores do grupo e tempo do proprietário), materi
 
 Para validar as telas com o proprietário e a equipe antes da implementação completa, o grupo montou um **protótipo navegável** com as interfaces de todos os perfis — não só o site público, mas também as telas internas de **garçom, cozinha e gerência**. Ele roda inteiramente no navegador, publicado no GitHub Pages, com exemplos de pedidos, vendas, estoque e lançamentos já carregados:
 
-**https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/** — página de entrada com um cartão para cada perfil.
+> **▶ [https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/)** — página de entrada com um cartão para cada perfil.
 
 | Tela | Perfil | Caso de uso relacionado | Endereço |
 |---|---|---|---|
