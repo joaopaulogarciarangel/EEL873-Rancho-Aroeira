@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rancho Aroeira — Relatório Final (EEL873)</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f1ea;color:#2b211b;font:16px/1.6 'Segoe UI',system-ui,sans-serif}
+<title>Rancho Aroeira — Proposta de Desenvolvimento (EEL873)</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f1ea;color:#2b211b;font:16px/1.6 'Segoe UI',system-ui,sans-serif}
 main{max-width:920px;margin:0 auto;padding:40px 20px 60px}
 h1{font-size:2.1rem;color:#5a2414;margin:0 0 4px}h2{color:#5a2414;border-bottom:2px solid #d9b98f;padding-bottom:4px;margin-top:2.2em}
 h3{color:#7a3a1c;margin-top:1.6em}a{color:#a3471d}
@@ -10,7 +10,7 @@ th,td{border:1px solid #e3d3bf;padding:8px 10px;text-align:left;vertical-align:t
 hr{border:0;border-top:1px solid #e3d3bf;margin:28px 0}
 @media (prefers-color-scheme:dark){body{background:#1d1714;color:#eee3d8}h1,h2{color:#f0b886}h3{color:#e7a372}a{color:#f0a36a}
 blockquote,table{background:#29211c}th{background:#3a2c23}th,td,hr{border-color:#4a3a2f}h2{border-color:#6b4e37}}img{max-width:100%;height:auto;background:#fff;border:1px solid #e3d3bf}</style></head>
-<body><main><p><a href="./">← Página do projeto</a></p><h1>Relatório Final — Sistema de Gestão do Rancho Aroeira</h1>
+<body><main><p><a href="./">← Página do projeto</a></p><h1>Proposta de Desenvolvimento — Sistema de Gestão do Rancho Aroeira</h1>
 <p><strong>EEL873 — Engenharia de Software · Escola Politécnica da UFRJ · 2026/2</strong>
 <strong>Grupo F:</strong> João Paulo Garcia · Gabriel dos Santos Percu Saldanha · Henrique Gebara · Danilo Santiago Baptista</p>
 <blockquote>
@@ -42,75 +42,85 @@ Telas de garçom, cozinha, gerência, cardápio da mesa e site público, com dad
 </table></div>
 <h2>Sumário</h2>
 <ol>
-<li>Introdução</li>
-<li>Descrição informal do projeto</li>
+<li>Apresentação da proposta</li>
+<li>Contexto, problema e solução proposta</li>
 <li>Partes interessadas</li>
-<li>Desejos das partes interessadas e priorização MoSCoW</li>
-<li>Divulgação do projeto e análise de valor (B2B e B2C)</li>
+<li>Desejos das partes interessadas e priorização (MoSCoW)</li>
+<li>Proposta de valor (pirâmides B2B e B2C)</li>
 <li>Histórias do usuário</li>
 <li>Casos de uso</li>
-<li>Gestão do projeto</li>
-<li>Protótipo navegável (esboço do sistema)</li>
-<li>Conclusão e próximos passos</li>
+<li>Plano do projeto (escopo, EAP, rede, cronograma, recursos e BAC)</li>
+<li>Protótipo navegável</li>
+<li>Considerações finais e próximos passos</li>
 </ol>
 <hr />
-<h2>1. Introdução</h2>
-<p>Este relatório reúne, em um só documento, tudo o que o Grupo F produziu ao longo da disciplina para o projeto da cadeira: um <strong>sistema de gestão para o Rancho Aroeira</strong>, quiosque de churrascaria à beira da BR-356 (km 174, Curva de Grussaí, São João da Barra/RJ), especializado em carnes servidas na pedra, que abre só no almoço de sexta a domingo e tem 15 mesas.</p>
-<p>O trabalho seguiu a ordem das entregas da disciplina — da descrição informal ao planejamento do projeto — e termina com um <strong>protótipo navegável das telas</strong>, publicado no GitHub Pages (https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/), que serve de esboço para a implementação. Cada seção resume uma entrega e aponta para o material completo no repositório.</p>
+<h2>1. Apresentação da proposta</h2>
+<p>Este documento é a <strong>proposta de desenvolvimento</strong> do Grupo F para o projeto da cadeira: um <strong>sistema de gestão para o Rancho Aroeira</strong>, quiosque de churrascaria à beira da BR-356 (km 174, Curva de Grussaí, São João da Barra/RJ), especializado em carnes servidas na pedra, que abre só no almoço de sexta a domingo e tem 15 mesas.</p>
+<p>A proposta consolida, já corrigidos, todos os trabalhos feitos ao longo da disciplina: parte do problema e das partes interessadas, levanta e prioriza os requisitos, mostra o valor que o sistema entrega, especifica o comportamento esperado em histórias do usuário e casos de uso, planeja o projeto (escopo, prazo, recursos e custo) e apresenta um <strong>protótipo navegável das telas</strong>, publicado no GitHub Pages (https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/), como esboço da solução.</p>
+<p><strong>Correspondência com as tarefas da disciplina.</strong> Cada tarefa do projeto está nesta proposta e, na versão completa, no repositório GitHub, que guarda a evolução do trabalho:</p>
 <div class="tw"><table>
 <thead>
 <tr>
 <th>#</th>
-<th>Entrega da disciplina</th>
-<th>Material completo</th>
+<th>Tarefa da disciplina</th>
+<th>Seção</th>
+<th>Material no repositório</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
 <td>Descrição informal do projeto da cadeira</td>
+<td>2</td>
 <td><a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira#1-proposta-inicial-informal">README</a></td>
 </tr>
 <tr>
 <td>2</td>
 <td>Partes interessadas</td>
-<td>Planilha T1 (12 partes interessadas) — resumo na seção 3</td>
+<td>3</td>
+<td><a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/planilhas/1-partes-interessadas.xlsx">planilhas/1-partes-interessadas.xlsx</a></td>
 </tr>
 <tr>
 <td>3</td>
 <td>Quais os desejos de suas partes interessadas?</td>
+<td>4</td>
 <td><a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/desejos-partes-interessadas.md">desejos-partes-interessadas.md</a></td>
 </tr>
 <tr>
 <td>4</td>
 <td>Divulgue o seu projeto + Pirâmide do Valor B2B, B2C</td>
-<td><a href="https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/">página do projeto</a></td>
+<td>5</td>
+<td><a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira#3-análise-de-valor">README</a> · <a href="https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/">página do projeto</a></td>
 </tr>
 <tr>
 <td>5</td>
 <td>Histórias do usuário</td>
-<td>Planilha de histórias (26 histórias) — resumo na seção 6</td>
+<td>6</td>
+<td><a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/planilhas/2-historias-do-usuario.xlsx">planilhas/2-historias-do-usuario.xlsx</a></td>
 </tr>
 <tr>
 <td>6</td>
 <td>Casos de uso</td>
+<td>7</td>
 <td><a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/casos-de-uso.md">casos-de-uso.md</a></td>
 </tr>
 <tr>
 <td>7</td>
 <td>Gestão de projeto</td>
+<td>8</td>
 <td><a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/planejamento.md">planejamento.md</a></td>
 </tr>
 <tr>
 <td>—</td>
 <td><strong>Protótipo navegável</strong></td>
+<td>9</td>
 <td><strong><a href="https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/">https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/</a></strong> · código em <a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/tree/main/prototipo"><code>prototipo/</code></a></td>
 </tr>
 </tbody>
 </table></div>
 <hr />
-<h2>2. Descrição informal do projeto</h2>
-<p>Texto enviado ao professor na abertura do trabalho:</p>
+<h2>2. Contexto, problema e solução proposta</h2>
+<p><strong>Descrição informal</strong> (texto enviado ao professor na abertura do trabalho):</p>
 <blockquote>
 <p>Boa noite, professor! Como deve estar aparecendo, esse é o grupo F. Um dos integrantes que sou eu (João Paulo Garcia) tem um pai que acabou de abrir um quiosque de churrascaria na beira da estrada. Sou de Campos dos Goytacazes e fica mais no interior ainda de campos, bem rústico e pouca tecnologia.</p>
 <p>Nisso, pensamos em desenvolver um sistema para que meu pai trabalhe melhor operacionalmente na churrascaria. Nesse sentido, o escopo seria fazer um sistema em que o garçom faça pedidos pelo celular e os pedidos fossem para um monitor da cozinha com os pratos que devem ser preparados. Isso porque atualmente é tudo feito a mão e no papel.</p>
@@ -465,7 +475,7 @@ Telas de garçom, cozinha, gerência, cardápio da mesa e site público, com dad
 </tbody>
 </table></div>
 <hr />
-<h2>5. Divulgação do projeto e análise de valor (B2B e B2C)</h2>
+<h2>5. Proposta de valor (pirâmides B2B e B2C)</h2>
 <p>O projeto foi divulgado em um repositório público no GitHub, com página no GitHub Pages (https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/). A análise de valor usou as duas pirâmides de <strong>Elementos do Valor</strong>: a <strong>B2B</strong> (40 elementos), porque o software é "vendido" a uma organização — o próprio restaurante —, e a <strong>B2C</strong> (30 elementos), porque o pedido pela mesa e o site entregam valor diretamente ao cliente do restaurante. Em cada pirâmide foram escolhidos apenas os elementos mais importantes para este cliente.</p>
 <h4>5.1. Pirâmide B2B — o Rancho Aroeira como cliente</h4>
 <p><strong>Compromissos básicos</strong> <em>(table stakes — sem eles o sistema não é aceito)</em></p>
@@ -1027,7 +1037,7 @@ Telas de garçom, cozinha, gerência, cardápio da mesa e site público, com dad
 </tbody>
 </table></div>
 <hr />
-<h2>8. Gestão do projeto</h2>
+<h2>8. Plano do projeto</h2>
 <h3>8.1. Escopo</h3>
 <p><strong>Objetivo do projeto.</strong> Desenvolver e implantar um sistema web de gestão para o Rancho Aroeira, churrascaria de Itaperuna (RJ) com 15 mesas, substituindo a comanda de papel por pedidos digitais que vão direto da mesa à cozinha, e dando ao proprietário informações confiáveis de vendas, estoque e comissões.</p>
 <p><strong>Justificativa.</strong> Hoje os pedidos são anotados em papel e levados à cozinha a pé; erros de comanda, demora e falta de histórico de vendas dificultam a operação e a gestão (ver a <a href="README.md">proposta</a> e os <a href="desejos-partes-interessadas.md">desejos das partes interessadas</a>).</p>
@@ -1083,7 +1093,7 @@ Telas de garçom, cozinha, gerência, cardápio da mesa e site público, com dad
 <p>Recursos de trabalho (desenvolvedores do grupo e tempo do proprietário), materiais (monitor da cozinha, impressora térmica, placas de QR code) e a assinatura mensal de uma ferramenta de IA para programação (Claude Code, plano Max) durante os três meses do cronograma. Hospedagem e banco de dados em planos gratuitos.</p>
 <p><strong>Orçamento no término (BAC): R$ 18.000,00</strong> — a linha de base de custo para o gerenciamento do valor agregado (EVM). As tabelas completas de rede, cronograma, recursos e custos por atividade estão em <a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/planejamento.md">planejamento.md</a>.</p>
 <hr />
-<h2>9. Protótipo navegável (esboço do sistema)</h2>
+<h2>9. Protótipo navegável</h2>
 <p>Para validar as telas com o proprietário e a equipe antes da implementação completa, o grupo montou um <strong>protótipo navegável</strong> com as interfaces de todos os perfis — não só o site público, mas também as telas internas de <strong>garçom, cozinha e gerência</strong>. Ele roda inteiramente no navegador, publicado no GitHub Pages, com exemplos de pedidos, vendas, estoque e lançamentos já carregados:</p>
 <blockquote>
 <p><strong>▶ <a href="https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/">https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/</a></strong> — página de entrada com um cartão para cada perfil.</p>
@@ -1134,6 +1144,6 @@ Telas de garçom, cozinha, gerência, cardápio da mesa e site público, com dad
 <p><strong>O que é simulado.</strong> No protótipo não há servidor: o banco de dados e as rotas da aplicação são simulados no próprio navegador (<code>localStorage</code>), com <strong>dados fictícios</strong>: pedidos em andamento em seis mesas, cerca de 45 dias de vendas (inclusive as do dia), estoque, comissões, lançamentos financeiros e recados, gerados para a demonstração. A entrada na mesa é feita pelo endereço <code>?mesa=N</code>, no lugar do QR code assinado da versão final, e o <strong>pedido por voz</strong> ainda não está disponível nesta versão.</p>
 <p><strong>Tecnologia.</strong> Next.js (React + TypeScript) e Tailwind CSS, exportados como site estático. A arquitetura prevista para a versão final mantém as mesmas telas e troca a camada simulada (<code>prototipo/lib/supabase.ts</code> e <code>prototipo/lib/api-simulada.ts</code>) pelo banco de dados em nuvem e pelas rotas no servidor. O código está na pasta <a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/tree/main/prototipo"><code>prototipo/</code></a> do repositório.</p>
 <hr />
-<h2>10. Conclusão e próximos passos</h2>
-<p>O projeto percorreu o ciclo de engenharia de requisitos e de planejamento: do problema descrito informalmente às partes interessadas e seus desejos, priorizados por MoSCoW; da análise de valor às histórias do usuário e aos casos de uso; e daí ao escopo, à EAP, ao cronograma e ao orçamento. O protótipo fecha o ciclo tornando visíveis as decisões tomadas — o caminho <em>garçom → cozinha → caixa → histórico</em>, o pedido pela mesa e o painel do gestor.</p>
-<p><strong>Próximos passos:</strong> validar o protótipo com o proprietário, os garçons e a cozinha; substituir a camada simulada pelo banco de dados e pelas rotas reais; implementar o pedido por voz com IA; testar em almoços reais (atividade N do cronograma); treinar a equipe e implantar; e acompanhar custo e prazo pelo valor agregado (EVM) em relação ao BAC de R$ 18.000,00.</p></main></body></html>
+<h2>10. Considerações finais e próximos passos</h2>
+<p>Esta proposta percorre o ciclo de engenharia de requisitos e de planejamento: do problema descrito informalmente às partes interessadas e seus desejos, priorizados por MoSCoW; da análise de valor às histórias do usuário e aos casos de uso; e daí ao escopo, à EAP, ao cronograma e ao orçamento. O protótipo fecha o ciclo tornando visíveis as decisões tomadas — o caminho <em>garçom → cozinha → caixa → histórico</em>, o pedido pela mesa e o painel do gestor.</p>
+<p><strong>Próximos passos propostos:</strong> aprovar a proposta com o proprietário; validar o protótipo com o proprietário, os garçons e a cozinha; substituir a camada simulada pelo banco de dados e pelas rotas reais; implementar o pedido por voz com IA; testar em almoços reais (atividade N do cronograma); treinar a equipe e implantar; e acompanhar custo e prazo pelo valor agregado (EVM) em relação ao BAC de R$ 18.000,00.</p></main></body></html>

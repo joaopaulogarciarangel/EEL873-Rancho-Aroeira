@@ -2,25 +2,30 @@
 
 **EEL873 — Engenharia de Software (UFRJ, 2026/2) · Grupo F:** João Paulo Garcia · Gabriel dos Santos Percu Saldanha · Henrique Gebara · Danilo Santiago Baptista
 
-> ### ▶ Protótipo navegável: [https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/)
-> Telas do sistema (garçom, cozinha, gerência, cardápio da mesa e site), com dados de exemplo. Abre direto, sem login.
+## Entrega final
+
+| | |
+|---|---|
+| **📄 Proposta de desenvolvimento (PDF com todo o trabalho)** | [proposta-de-desenvolvimento.pdf](proposta-de-desenvolvimento.pdf) · [página](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/proposta.html) |
+| **▶ Protótipo navegável** (garçom, cozinha, gerência, cardápio da mesa e site; dados de exemplo, sem login) | **https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/** |
+| Repositório (evolução do trabalho) | https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira |
 
 Projeto de um sistema para apoiar a operação do **Rancho Aroeira**, um quiosque de churrascaria à beira da BR-356 (km 174, Curva de Grussaí, São João da Barra/RJ), especializado em **cortes servidos na pedra**: a carne chega selada numa pedra a 250–350 °C e o cliente finaliza no ponto que preferir. A casa abre **só no almoço, de sexta a domingo (11h30–15h30)**, tem **15 mesas** e um terreno com área de lazer (espaço kids, pescaria, animais e passeio a cavalo).
 
-## Links
+## Trabalhos do projeto (em ordem de entrega)
 
-| O quê | Onde |
-|---|---|
-| Repositório | https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira |
-| Página do projeto (GitHub Pages) | https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/ |
-| Proposta inicial informal | [seção abaixo](#1-proposta-inicial-informal) |
-| Análise de valor (B2B e B2C) | [seção abaixo](#3-análise-de-valor) |
-| Desejos das partes interessadas (MoSCoW) | [desejos-partes-interessadas.md](desejos-partes-interessadas.md) · [página](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/desejos.html) · [PDF](desejos-partes-interessadas.pdf) |
-| Diagrama e casos de uso | [casos-de-uso.md](casos-de-uso.md) · [página](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/casos-de-uso.html) · [PDF](casos-de-uso.pdf) |
-| Planejamento (escopo, EAP, rede, cronograma, recursos, BAC) | [planejamento.md](planejamento.md) · [página](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/planejamento.html) · [PDF](planejamento.pdf) |
-| **Relatório final** (síntese de todas as entregas) | [relatorio-final.md](relatorio-final.md) · [página](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/relatorio.html) · [PDF](relatorio-final.pdf) |
-| **Protótipo navegável** (site, garçom, cozinha e gerência) | https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/ · código em [prototipo/](prototipo/) |
-| Referência das pirâmides | Almquist, Senior e Bloch (2016) — [B2C](https://media.bain.com/elements-of-value/) · Almquist, Cleghorn e Sherer (2018) — [B2B](https://media.bain.com/b2b-eov/index.html) |
+| # | Tarefa da disciplina | Onde está |
+|---|---|---|
+| 1 | Descrição informal do projeto da cadeira | [seção 1 deste README](#1-proposta-inicial-informal) |
+| 2 | Partes interessadas | [planilhas/1-partes-interessadas.xlsx](planilhas/1-partes-interessadas.xlsx) |
+| 3 | Quais os desejos de suas partes interessadas? | [desejos-partes-interessadas.md](desejos-partes-interessadas.md) · [página](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/desejos.html) · [PDF](desejos-partes-interessadas.pdf) |
+| 4 | Divulgue o seu projeto + Pirâmide do Valor B2B, B2C | [seção 3 deste README](#3-análise-de-valor) · [página do projeto](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/) |
+| 5 | Histórias do usuário | [planilhas/2-historias-do-usuario.xlsx](planilhas/2-historias-do-usuario.xlsx) |
+| 6 | Casos de uso | [casos-de-uso.md](casos-de-uso.md) (diagrama + um caso de uso por integrante em [casos-de-uso/](casos-de-uso/)) · [página](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/casos-de-uso.html) · [PDF](casos-de-uso.pdf) |
+| 7 | Gestão de projeto | [planejamento.md](planejamento.md) · [página](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/planejamento.html) · [PDF](planejamento.pdf) |
+| Final | Projeto da cadeira (consolidado) | [proposta-de-desenvolvimento.pdf](proposta-de-desenvolvimento.pdf) · [protótipo](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/) · código em [prototipo/](prototipo/) |
+
+Referência das pirâmides: Almquist, Senior e Bloch (2016) — [B2C](https://media.bain.com/elements-of-value/) · Almquist, Cleghorn e Sherer (2018) — [B2B](https://media.bain.com/b2b-eov/index.html).
 
 ---
 

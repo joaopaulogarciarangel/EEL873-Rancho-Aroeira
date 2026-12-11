@@ -1,4 +1,4 @@
-# Relatório Final — Sistema de Gestão do Rancho Aroeira
+# Proposta de Desenvolvimento — Sistema de Gestão do Rancho Aroeira
 
 **EEL873 — Engenharia de Software · Escola Politécnica da UFRJ · 2026/2**
 **Grupo F:** João Paulo Garcia · Gabriel dos Santos Percu Saldanha · Henrique Gebara · Danilo Santiago Baptista
@@ -15,41 +15,43 @@
 
 ## Sumário
 
-1. Introdução
-2. Descrição informal do projeto
+1. Apresentação da proposta
+2. Contexto, problema e solução proposta
 3. Partes interessadas
-4. Desejos das partes interessadas e priorização MoSCoW
-5. Divulgação do projeto e análise de valor (B2B e B2C)
+4. Desejos das partes interessadas e priorização (MoSCoW)
+5. Proposta de valor (pirâmides B2B e B2C)
 6. Histórias do usuário
 7. Casos de uso
-8. Gestão do projeto
-9. Protótipo navegável (esboço do sistema)
-10. Conclusão e próximos passos
+8. Plano do projeto (escopo, EAP, rede, cronograma, recursos e BAC)
+9. Protótipo navegável
+10. Considerações finais e próximos passos
 
 ---
 
-## 1. Introdução
+## 1. Apresentação da proposta
 
-Este relatório reúne, em um só documento, tudo o que o Grupo F produziu ao longo da disciplina para o projeto da cadeira: um **sistema de gestão para o Rancho Aroeira**, quiosque de churrascaria à beira da BR-356 (km 174, Curva de Grussaí, São João da Barra/RJ), especializado em carnes servidas na pedra, que abre só no almoço de sexta a domingo e tem 15 mesas.
+Este documento é a **proposta de desenvolvimento** do Grupo F para o projeto da cadeira: um **sistema de gestão para o Rancho Aroeira**, quiosque de churrascaria à beira da BR-356 (km 174, Curva de Grussaí, São João da Barra/RJ), especializado em carnes servidas na pedra, que abre só no almoço de sexta a domingo e tem 15 mesas.
 
-O trabalho seguiu a ordem das entregas da disciplina — da descrição informal ao planejamento do projeto — e termina com um **protótipo navegável das telas**, publicado no GitHub Pages (https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/), que serve de esboço para a implementação. Cada seção resume uma entrega e aponta para o material completo no repositório.
+A proposta consolida, já corrigidos, todos os trabalhos feitos ao longo da disciplina: parte do problema e das partes interessadas, levanta e prioriza os requisitos, mostra o valor que o sistema entrega, especifica o comportamento esperado em histórias do usuário e casos de uso, planeja o projeto (escopo, prazo, recursos e custo) e apresenta um **protótipo navegável das telas**, publicado no GitHub Pages (https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/), como esboço da solução.
 
-| # | Entrega da disciplina | Material completo |
-|---|---|---|
-| 1 | Descrição informal do projeto da cadeira | [README](https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira#1-proposta-inicial-informal) |
-| 2 | Partes interessadas | Planilha T1 (12 partes interessadas) — resumo na seção 3 |
-| 3 | Quais os desejos de suas partes interessadas? | [desejos-partes-interessadas.md](https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/desejos-partes-interessadas.md) |
-| 4 | Divulgue o seu projeto + Pirâmide do Valor B2B, B2C | [página do projeto](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/) |
-| 5 | Histórias do usuário | Planilha de histórias (26 histórias) — resumo na seção 6 |
-| 6 | Casos de uso | [casos-de-uso.md](https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/casos-de-uso.md) |
-| 7 | Gestão de projeto | [planejamento.md](https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/planejamento.md) |
-| — | **Protótipo navegável** | **[https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/)** · código em [`prototipo/`](https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/tree/main/prototipo) |
+**Correspondência com as tarefas da disciplina.** Cada tarefa do projeto está nesta proposta e, na versão completa, no repositório GitHub, que guarda a evolução do trabalho:
+
+| # | Tarefa da disciplina | Seção | Material no repositório |
+|---|---|---|---|
+| 1 | Descrição informal do projeto da cadeira | 2 | [README](https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira#1-proposta-inicial-informal) |
+| 2 | Partes interessadas | 3 | [planilhas/1-partes-interessadas.xlsx](https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/planilhas/1-partes-interessadas.xlsx) |
+| 3 | Quais os desejos de suas partes interessadas? | 4 | [desejos-partes-interessadas.md](https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/desejos-partes-interessadas.md) |
+| 4 | Divulgue o seu projeto + Pirâmide do Valor B2B, B2C | 5 | [README](https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira#3-análise-de-valor) · [página do projeto](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/) |
+| 5 | Histórias do usuário | 6 | [planilhas/2-historias-do-usuario.xlsx](https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/planilhas/2-historias-do-usuario.xlsx) |
+| 6 | Casos de uso | 7 | [casos-de-uso.md](https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/casos-de-uso.md) |
+| 7 | Gestão de projeto | 8 | [planejamento.md](https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/planejamento.md) |
+| — | **Protótipo navegável** | 9 | **[https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/sistema/)** · código em [`prototipo/`](https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/tree/main/prototipo) |
 
 ---
 
-## 2. Descrição informal do projeto
+## 2. Contexto, problema e solução proposta
 
-Texto enviado ao professor na abertura do trabalho:
+**Descrição informal** (texto enviado ao professor na abertura do trabalho):
 
 > Boa noite, professor! Como deve estar aparecendo, esse é o grupo F. Um dos integrantes que sou eu (João Paulo Garcia) tem um pai que acabou de abrir um quiosque de churrascaria na beira da estrada. Sou de Campos dos Goytacazes e fica mais no interior ainda de campos, bem rústico e pouca tecnologia.
 >
@@ -157,7 +159,7 @@ Para **cada uma das 12 partes interessadas** foram levantados **5 desejos** (60 
 
 ---
 
-## 5. Divulgação do projeto e análise de valor (B2B e B2C)
+## 5. Proposta de valor (pirâmides B2B e B2C)
 
 O projeto foi divulgado em um repositório público no GitHub, com página no GitHub Pages (https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/). A análise de valor usou as duas pirâmides de **Elementos do Valor**: a **B2B** (40 elementos), porque o software é "vendido" a uma organização — o próprio restaurante —, e a **B2C** (30 elementos), porque o pedido pela mesa e o site entregam valor diretamente ao cliente do restaurante. Em cada pirâmide foram escolhidos apenas os elementos mais importantes para este cliente.
 
@@ -321,7 +323,7 @@ Cada integrante descreveu de forma completa um dos maiores casos de uso, no form
 
 ---
 
-## 8. Gestão do projeto
+## 8. Plano do projeto
 
 ### 8.1. Escopo
 
@@ -374,7 +376,7 @@ Recursos de trabalho (desenvolvedores do grupo e tempo do proprietário), materi
 
 ---
 
-## 9. Protótipo navegável (esboço do sistema)
+## 9. Protótipo navegável
 
 Para validar as telas com o proprietário e a equipe antes da implementação completa, o grupo montou um **protótipo navegável** com as interfaces de todos os perfis — não só o site público, mas também as telas internas de **garçom, cozinha e gerência**. Ele roda inteiramente no navegador, publicado no GitHub Pages, com exemplos de pedidos, vendas, estoque e lançamentos já carregados:
 
@@ -396,8 +398,8 @@ Para validar as telas com o proprietário e a equipe antes da implementação co
 
 ---
 
-## 10. Conclusão e próximos passos
+## 10. Considerações finais e próximos passos
 
-O projeto percorreu o ciclo de engenharia de requisitos e de planejamento: do problema descrito informalmente às partes interessadas e seus desejos, priorizados por MoSCoW; da análise de valor às histórias do usuário e aos casos de uso; e daí ao escopo, à EAP, ao cronograma e ao orçamento. O protótipo fecha o ciclo tornando visíveis as decisões tomadas — o caminho *garçom → cozinha → caixa → histórico*, o pedido pela mesa e o painel do gestor.
+Esta proposta percorre o ciclo de engenharia de requisitos e de planejamento: do problema descrito informalmente às partes interessadas e seus desejos, priorizados por MoSCoW; da análise de valor às histórias do usuário e aos casos de uso; e daí ao escopo, à EAP, ao cronograma e ao orçamento. O protótipo fecha o ciclo tornando visíveis as decisões tomadas — o caminho *garçom → cozinha → caixa → histórico*, o pedido pela mesa e o painel do gestor.
 
-**Próximos passos:** validar o protótipo com o proprietário, os garçons e a cozinha; substituir a camada simulada pelo banco de dados e pelas rotas reais; implementar o pedido por voz com IA; testar em almoços reais (atividade N do cronograma); treinar a equipe e implantar; e acompanhar custo e prazo pelo valor agregado (EVM) em relação ao BAC de R$ 18.000,00.
+**Próximos passos propostos:** aprovar a proposta com o proprietário; validar o protótipo com o proprietário, os garçons e a cozinha; substituir a camada simulada pelo banco de dados e pelas rotas reais; implementar o pedido por voz com IA; testar em almoços reais (atividade N do cronograma); treinar a equipe e implantar; e acompanhar custo e prazo pelo valor agregado (EVM) em relação ao BAC de R$ 18.000,00.
