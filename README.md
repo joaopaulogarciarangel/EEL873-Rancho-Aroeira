@@ -15,6 +15,8 @@ Projeto de um sistema para apoiar a operação do **Rancho Aroeira**, um quiosqu
 | Desejos das partes interessadas (MoSCoW) | [desejos-partes-interessadas.md](desejos-partes-interessadas.md) · [página](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/desejos.html) · [PDF](desejos-partes-interessadas.pdf) |
 | Diagrama e casos de uso | [casos-de-uso.md](casos-de-uso.md) · [página](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/casos-de-uso.html) · [PDF](casos-de-uso.pdf) |
 | Planejamento (escopo, EAP, rede, cronograma, recursos, BAC) | [planejamento.md](planejamento.md) · [página](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/planejamento.html) · [PDF](planejamento.pdf) |
+| **Relatório final** (síntese de todas as entregas) | [relatorio-final.md](relatorio-final.md) · [página](https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/relatorio.html) · [PDF](relatorio-final.pdf) |
+| **Protótipo navegável** (esboço das telas) | https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/ · código em [prototipo/](prototipo/) |
 | Referência das pirâmides | Almquist, Senior e Bloch (2016) — [B2C](https://media.bain.com/elements-of-value/) · Almquist, Cleghorn e Sherer (2018) — [B2B](https://media.bain.com/b2b-eov/index.html) |
 
 ---

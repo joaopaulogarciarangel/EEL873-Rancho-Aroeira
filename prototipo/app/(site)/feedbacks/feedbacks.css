@@ -1,0 +1,71 @@
+
+
+.fb-secao {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: var(--t000);
+  border-top: 1px solid var(--border);
+  padding: var(--sp-8) var(--sp-5) var(--sp-9);
+}
+.fb-secao::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(52% 46% at 50% 0%, rgba(var(--t250-rgb), 0.16), transparent 72%);
+}
+
+.fb-secao__interna { width: min(620px, 100%); margin-inline: auto; }
+
+.fb-bilhete__corpo { padding: var(--sp-6) var(--sp-5) var(--sp-5); }
+@media (min-width: 560px) { .fb-bilhete__corpo { padding: var(--sp-7) var(--sp-6) var(--sp-6); } }
+
+.fb-bilhete__titulo {
+  font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 600;
+  font-size: clamp(1.5rem, 1.25rem + 1.2vw, 2rem); line-height: 1.15;
+  color: var(--t150); letter-spacing: -0.005em; text-wrap: pretty;
+}
+.fb-bilhete__texto {
+  margin-top: var(--sp-4);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1rem; line-height: 1.72;
+  color: rgba(var(--t100-rgb), 0.84); text-wrap: pretty;
+}
+
+.fb { margin-top: var(--sp-6); display: grid; gap: var(--sp-4); }
+
+.fb__campo { min-height: 148px; font-family: var(--font-body), sans-serif; line-height: 1.6; }
+.fb__conta { text-align: right; }
+
+.fb__erro {
+  font-size: 0.85rem; line-height: 1.5; color: #8c2f28;
+  background: rgba(140, 47, 40, 0.09); border: 1px solid rgba(140, 47, 40, 0.28);
+  border-radius: var(--r-sm); padding: 0.6rem 0.8rem;
+}
+
+
+.fb__pronto { justify-items: center; text-align: center; padding-block: var(--sp-4); }
+.fb__selo {
+  width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--creme-050); background: var(--ok);
+  box-shadow: 0 4px 14px rgba(var(--ok-rgb), 0.35);
+}
+.fb__prontoTitulo {
+  font-family: var(--font-display), sans-serif; font-weight: 800; font-size: 1.15rem;
+  letter-spacing: -0.014em; color: var(--t100);
+}
+.fb__prontoTexto {
+  max-width: 34ch; font-size: 0.92rem; line-height: 1.6;
+  color: rgba(var(--t100-rgb), 0.74);
+}
+.fb__denovo {
+  margin-top: var(--sp-2); background: none; border: 0; cursor: pointer;
+  font-family: var(--font-cond), "Arial Narrow", sans-serif;
+  font-size: 0.76rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--t200); border-bottom: 1px solid rgba(var(--t200-rgb), 0.4);
+  padding: 0 0 1px; transition: color var(--dur) var(--ease-out), border-color var(--dur) var(--ease-out);
+}
+.fb__denovo:hover { color: var(--t250); border-bottom-color: var(--t250); }
+
+.fb__aviso {
+  display: flex; gap: 0.55rem; align-items: flex-start;
+  padding-top: var(--sp-4); border-top: 1px solid rgba(var(--t100-rgb), 0.14);
+  font-size: 0.8rem; line-height: 1.55; color: rgba(var(--t100-rgb), 0.7);
+}
+.fb__aviso svg { color: var(--t250); flex: none; margin-top: 2px; }

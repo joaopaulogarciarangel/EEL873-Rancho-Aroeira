@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rancho Aroeira — Relatório Final (EEL873)</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f1ea;color:#2b211b;font:16px/1.6 'Segoe UI',system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:40px 20px 60px}
+h1{font-size:2.1rem;color:#5a2414;margin:0 0 4px}h2{color:#5a2414;border-bottom:2px solid #d9b98f;padding-bottom:4px;margin-top:2.2em}
+h3{color:#7a3a1c;margin-top:1.6em}a{color:#a3471d}
+blockquote{margin:12px 0;padding:12px 18px;background:#fff;border-left:4px solid #c8743a;border-radius:4px;font-style:italic}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0 18px;font-size:.95rem}
+th,td{border:1px solid #e3d3bf;padding:8px 10px;text-align:left;vertical-align:top}th{background:#f1e2cf}
+hr{border:0;border-top:1px solid #e3d3bf;margin:28px 0}
+@media (prefers-color-scheme:dark){body{background:#1d1714;color:#eee3d8}h1,h2{color:#f0b886}h3{color:#e7a372}a{color:#f0a36a}
+blockquote,table{background:#29211c}th{background:#3a2c23}th,td,hr{border-color:#4a3a2f}h2{border-color:#6b4e37}}img{max-width:100%;height:auto;background:#fff;border:1px solid #e3d3bf}</style></head>
+<body><main><p><a href="./">← Página do projeto</a></p><h1>Relatório Final — Sistema de Gestão do Rancho Aroeira</h1>
+<p><strong>EEL873 — Engenharia de Software · Escola Politécnica da UFRJ · 2026/2</strong>
+<strong>Grupo F:</strong> João Paulo Garcia · Gabriel dos Santos Percu Saldanha · Henrique Gebara · Danilo Santiago Baptista</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repositório</td>
+<td><a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira">https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira</a></td>
+</tr>
+<tr>
+<td>Página do projeto</td>
+<td><a href="https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/">https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/</a></td>
+</tr>
+<tr>
+<td><strong>Protótipo navegável (esboço)</strong></td>
+<td><strong><a href="https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/">https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/</a></strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Sumário</h2>
+<ol>
+<li>Introdução</li>
+<li>Descrição informal do projeto</li>
+<li>Partes interessadas</li>
+<li>Desejos das partes interessadas e priorização MoSCoW</li>
+<li>Divulgação do projeto e análise de valor (B2B e B2C)</li>
+<li>Histórias do usuário</li>
+<li>Casos de uso</li>
+<li>Gestão do projeto</li>
+<li>Protótipo navegável (esboço do sistema)</li>
+<li>Conclusão e próximos passos</li>
+</ol>
+<hr />
+<h2>1. Introdução</h2>
+<p>Este relatório reúne, em um só documento, tudo o que o Grupo F produziu ao longo da disciplina para o projeto da cadeira: um <strong>sistema de gestão para o Rancho Aroeira</strong>, quiosque de churrascaria à beira da BR-356 (km 174, Curva de Grussaí, São João da Barra/RJ), especializado em carnes servidas na pedra, que abre só no almoço de sexta a domingo e tem 15 mesas.</p>
+<p>O trabalho seguiu a ordem das entregas da disciplina — da descrição informal ao planejamento do projeto — e termina com um <strong>protótipo navegável das telas</strong>, publicado no GitHub Pages, que serve de esboço para a implementação. Cada seção resume uma entrega e aponta para o material completo no repositório.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Entrega da disciplina</th>
+<th>Material completo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Descrição informal do projeto da cadeira</td>
+<td><a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira#1-proposta-inicial-informal">README</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Partes interessadas</td>
+<td>Planilha T1 (12 partes interessadas) — resumo na seção 3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Quais os desejos de suas partes interessadas?</td>
+<td><a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/desejos-partes-interessadas.md">desejos-partes-interessadas.md</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Divulgue o seu projeto + Pirâmide do Valor B2B, B2C</td>
+<td><a href="https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/">página do projeto</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Histórias do usuário</td>
+<td>Planilha de histórias (26 histórias) — resumo na seção 6</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Casos de uso</td>
+<td><a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/casos-de-uso.md">casos-de-uso.md</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Gestão de projeto</td>
+<td><a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/planejamento.md">planejamento.md</a></td>
+</tr>
+<tr>
+<td>—</td>
+<td>Protótipo navegável</td>
+<td><a href="https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/">https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/</a> · código em <a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/tree/main/prototipo"><code>prototipo/</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>2. Descrição informal do projeto</h2>
+<p>Texto enviado ao professor na abertura do trabalho:</p>
+<blockquote>
+<p>Boa noite, professor! Como deve estar aparecendo, esse é o grupo F. Um dos integrantes que sou eu (João Paulo Garcia) tem um pai que acabou de abrir um quiosque de churrascaria na beira da estrada. Sou de Campos dos Goytacazes e fica mais no interior ainda de campos, bem rústico e pouca tecnologia.</p>
+<p>Nisso, pensamos em desenvolver um sistema para que meu pai trabalhe melhor operacionalmente na churrascaria. Nesse sentido, o escopo seria fazer um sistema em que o garçom faça pedidos pelo celular e os pedidos fossem para um monitor da cozinha com os pratos que devem ser preparados. Isso porque atualmente é tudo feito a mão e no papel.</p>
+<p>Além disso, ter uma página de gerenciamento que tenha algumas seções como KPIs do dia/semana/mês/ano, uma seção de monitoramento das mesas do salão com os pedidos e comandas. Além de salvar o histórico de vendas para fazer análises posteriormente e extrair insights da operação.</p>
+<p>Isso pensando e abstraindo inicialmente, pode ser que o projeto se desenvolva mais ao ser produzido e com as possíveis necessidades do meu pai.</p>
+</blockquote>
+<p><strong>O problema.</strong> Comandas em papel: o garçom anota, leva à cozinha, a cozinha prepara pela ordem em que os papéis chegam e o caixa soma tudo à mão. Os problemas típicos são comanda perdida ou ilegível, item esquecido, ponto da carne trocado, demora no pico do almoço, conta conferida item a item e <strong>nenhum registro</strong> das vendas.</p>
+<p><strong>Partes do sistema</strong> (o núcleo vem da proposta inicial; as extensões são as "possíveis necessidades" que a proposta já previa e que serão confirmadas com o dono ao longo do projeto):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Quem usa</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>App do garçom</strong> (núcleo)</td>
+<td>Garçons</td>
+<td>Abrir a mesa, lançar pedidos pelo celular (com ponto da carne e acompanhamentos), enviar à cozinha e ao bar, fechar a conta</td>
+</tr>
+<tr>
+<td><strong>Monitor da cozinha</strong> (núcleo)</td>
+<td>Cozinha</td>
+<td>Ver os pedidos em tempo real, em ordem de chegada, com alerta de pedido novo e tempo de espera; marcar como pronto</td>
+</tr>
+<tr>
+<td><strong>Painel do gestor</strong> (núcleo)</td>
+<td>Dono / gestor</td>
+<td>KPIs do dia, semana, mês e ano; mesas do salão com pedidos e comandas; caixa; histórico de vendas exportável para análise</td>
+</tr>
+<tr>
+<td>Controle financeiro (extensão)</td>
+<td>Dono</td>
+<td>Taxa de serviço de 10% e sua divisão entre a equipe; estoque de insumos; demonstrativos semanais</td>
+</tr>
+<tr>
+<td>Pedido do cliente pela mesa (extensão)</td>
+<td>Clientes</td>
+<td>QR code em cada mesa: o cliente vê o cardápio, pede pelo próprio celular e acompanha a comanda da mesa</td>
+</tr>
+<tr>
+<td>Pedido por voz com IA (extensão)</td>
+<td>Clientes</td>
+<td>Na mesa, o cliente <strong>fala ou escreve</strong> o pedido em linguagem natural ("uma picanha para dois, ao ponto, com farofa e duas cocas"); uma IA interpreta a fala, monta os itens com tamanho, ponto e acompanhamentos, <strong>pergunta quando o pedido é ambíguo</strong> ("qual picanha?") e o cliente confirma antes de enviar à cozinha. A IA nunca define preço nem envia sozinha: os itens passam pelas mesmas regras do cardápio</td>
+</tr>
+<tr>
+<td>Site público (extensão)</td>
+<td>Clientes e público</td>
+<td>Cardápio com preços, horário (aberto/fechado agora), como chegar, reservas, orçamento de eventos e um canal de recados anônimos</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Restrições do contexto.</strong> Equipe e clientes com <strong>pouca familiaridade com tecnologia</strong> (interface muito simples, sem instalar aplicativo), uso <strong>pelo celular</strong>, beira de estrada com <strong>internet instável</strong>, e <strong>orçamento baixo</strong> de uma empresa familiar recém-aberta — inclusive para a IA, que deve priorizar serviços com plano gratuito e ter limite de uso por mesa.</p>
+<hr />
+<h2>3. Partes interessadas</h2>
+<p>Foram identificadas <strong>12 partes interessadas</strong>, classificadas por poder na organização e influência no projeto, pelo modelo de saliência (poder, legitimidade e urgência), pelo interesse e pelo engajamento atual.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Parte interessada</th>
+<th>Necessidades (o quê)</th>
+<th>Poder</th>
+<th>Influência</th>
+<th>P / L / U</th>
+<th>Interesse</th>
+<th>Engajamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proprietário (patrocinador)</td>
+<td>Acompanhar pedidos, caixa, faturamento, comissão dos 10% e estoque em tempo real; divulgar a casa na internet (site, cardápio e reservas)</td>
+<td>ALTO</td>
+<td>ALTO</td>
+<td>ALTO / ALTO / ALTO</td>
+<td>ALTO</td>
+<td>LIDERA</td>
+</tr>
+<tr>
+<td>Desenvolvedor / gerente do projeto</td>
+<td>Requisitos claros e acesso à operação real do restaurante para validar o sistema; infraestrutura (hospedagem e banco de dados) com custo próximo de zero</td>
+<td>MÉDIO</td>
+<td>ALTO</td>
+<td>MÉDIO / ALTO / MÉDIO</td>
+<td>ALTO</td>
+<td>LIDERA</td>
+</tr>
+<tr>
+<td>Garçons</td>
+<td>Lançar os pedidos das 15 mesas pelo celular, enviá-los direto à cozinha e ao bar e fechar a conta com taxa de serviço e forma de pagamento</td>
+<td>BAIXO</td>
+<td>MÉDIO</td>
+<td>BAIXO / ALTO / ALTO</td>
+<td>ALTO</td>
+<td>NEUTRO</td>
+</tr>
+<tr>
+<td>Equipe da cozinha</td>
+<td>Receber os pedidos na ordem de chegada, com ponto da carne e acompanhamentos legíveis, e sinalizar quando o prato fica pronto</td>
+<td>BAIXO</td>
+<td>MÉDIO</td>
+<td>BAIXO / ALTO / ALTO</td>
+<td>MÉDIO</td>
+<td>APÓIA</td>
+</tr>
+<tr>
+<td>Clientes do salão</td>
+<td>Consultar cardápio e preços, pedir pelo celular da mesa (QR code) e acompanhar a comanda sem depender do garçom</td>
+<td>BAIXO</td>
+<td>BAIXO</td>
+<td>MÉDIO / ALTO / MÉDIO</td>
+<td>MÉDIO</td>
+<td>DESCONHECE</td>
+</tr>
+<tr>
+<td>Público do site (clientes em potencial)</td>
+<td>Saber se a casa está aberta, como chegar pela BR-356 (km 174), ver cardápio e preços, reservar mesa e pedir orçamento de evento</td>
+<td>BAIXO</td>
+<td>BAIXO</td>
+<td>BAIXO / MÉDIO / BAIXO</td>
+<td>BAIXO</td>
+<td>DESCONHECE</td>
+</tr>
+<tr>
+<td>Fornecedores de insumos</td>
+<td>Receber os pedidos de reposição com antecedência e nas quantidades corretas</td>
+<td>BAIXO</td>
+<td>BAIXO</td>
+<td>BAIXO / MÉDIO / BAIXO</td>
+<td>BAIXO</td>
+<td>DESCONHECE</td>
+</tr>
+<tr>
+<td>Fornecedores de tecnologia (nuvem)</td>
+<td>Uso dentro dos termos e dos limites de cada plano (cotas de requisições e armazenamento)</td>
+<td>BAIXO</td>
+<td>MÉDIO</td>
+<td>MÉDIO / MÉDIO / BAIXO</td>
+<td>BAIXO</td>
+<td>DESCONHECE</td>
+</tr>
+<tr>
+<td>Órgãos fiscais</td>
+<td>Vendas registradas e documentadas conforme a legislação fiscal (emissão de nota ou cupom fiscal)</td>
+<td>ALTO</td>
+<td>BAIXO</td>
+<td>ALTO / ALTO / BAIXO</td>
+<td>BAIXO</td>
+<td>DESCONHECE</td>
+</tr>
+<tr>
+<td>Órgão de proteção de dados</td>
+<td>Dados pessoais de clientes e funcionários (reservas, pedidos de orçamento de eventos e logins da equipe) tratados com finalidade, transparência, segurança e prazo de retenção definidos</td>
+<td>ALTO</td>
+<td>BAIXO</td>
+<td>ALTO / ALTO / BAIXO</td>
+<td>BAIXO</td>
+<td>DESCONHECE</td>
+</tr>
+<tr>
+<td>Usuários mal-intencionados (classe desfavorecida)</td>
+<td>O sistema deve IMPEDIR: pedido falso ou com preço adulterado, acesso à comanda de outras mesas e spam de recados</td>
+<td>BAIXO</td>
+<td>MÉDIO</td>
+<td>MÉDIO / BAIXO / ALTO</td>
+<td>BAIXO</td>
+<td>DESCONHECE</td>
+</tr>
+<tr>
+<td>Concorrentes locais</td>
+<td>Manter a própria clientela (recebem valor negativo do projeto)</td>
+<td>BAIXO</td>
+<td>BAIXO</td>
+<td>BAIXO / BAIXO / BAIXO</td>
+<td>BAIXO</td>
+<td>DESCONHECE</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Leitura do quadro.</strong> O proprietário (alto em tudo, <em>lidera</em>) é o patrocinador e define o núcleo do sistema. Garçons e cozinha têm interesse alto e poder baixo: são os usuários diários, e o sucesso depende de os garçons passarem de <em>neutros</em> a <em>apoiadores</em>. Fisco e ANPD têm poder alto e influência baixa: não pedem funcionalidades, mas impõem restrições obrigatórias (registro de toda venda e proteção de dados). Usuários mal-intencionados e concorrentes são partes interessadas <strong>negativas</strong>: seus desejos são bloqueados ou não atendidos.</p>
+<hr />
+<h2>4. Desejos das partes interessadas e priorização MoSCoW</h2>
+<p>Para <strong>cada uma das 12 partes interessadas</strong> foram levantados <strong>5 desejos</strong> (60 no total), depois consolidados e priorizados pelo método <strong>MoSCoW</strong>. A lista completa, por parte interessada, está em <a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/desejos-partes-interessadas.md">desejos-partes-interessadas.md</a>.</p>
+<h4>Must have — sem isto o sistema não substitui o papel</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Desejo</th>
+<th>Partes interessadas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lançar pedido pelo celular e enviá-lo à cozinha e ao bar</td>
+<td>Garçons (G1)</td>
+</tr>
+<tr>
+<td>Ponto da carne e acompanhamentos em listas, legíveis na cozinha</td>
+<td>Garçons (G2), Cozinha (K2)</td>
+</tr>
+<tr>
+<td>Monitor da cozinha em tempo real, em ordem de chegada, só com itens da cozinha</td>
+<td>Cozinha (K1, K3)</td>
+</tr>
+<tr>
+<td>Situação das mesas para o garçom e para o dono</td>
+<td>Garçons (G3), Proprietário (P1)</td>
+</tr>
+<tr>
+<td>Fechamento da conta com taxa de serviço e forma de pagamento; toda venda registrada</td>
+<td>Proprietário (P2), Fisco (R1, R2, R3)</td>
+</tr>
+<tr>
+<td>Histórico de vendas exportável</td>
+<td>Proprietário (P3)</td>
+</tr>
+<tr>
+<td>Proteção do pedido pelo QR: sessão por mesa, preço calculado no servidor, comanda só da própria mesa</td>
+<td>Mal-intencionados (X1, X2, X3)</td>
+</tr>
+<tr>
+<td>Autenticação da equipe e proteção dos dados pessoais</td>
+<td>ANPD (L1, L2), Fornecedores de tecnologia (N3)</td>
+</tr>
+<tr>
+<td>Custo próximo de zero, dentro dos limites e termos dos planos gratuitos</td>
+<td>Desenvolvedores (D2), Fornecedores de tecnologia (N1, N2)</td>
+</tr>
+<tr>
+<td>Acesso à operação real para validar os requisitos</td>
+<td>Desenvolvedores (D1)</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Should have — importante, mas a operação básica funciona sem</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Desejo</th>
+<th>Partes interessadas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KPIs do dia, semana, mês e ano</td>
+<td>Proprietário (P4)</td>
+</tr>
+<tr>
+<td>Divisão dos 10% e comissão correta; estoque com nível mínimo</td>
+<td>Proprietário (P5), Garçons (G4), Fornecedores de insumos (F3)</td>
+</tr>
+<tr>
+<td>Item avulso e correção da comanda</td>
+<td>Garçons (G5)</td>
+</tr>
+<tr>
+<td>Alerta sonoro e tempo de espera na cozinha</td>
+<td>Cozinha (K4, K5)</td>
+</tr>
+<tr>
+<td>Cardápio, pedido e comanda pelo QR code da mesa</td>
+<td>Clientes do salão (C1, C2, C3)</td>
+</tr>
+<tr>
+<td>Site com horário, rota e cardápio</td>
+<td>Público do site (S1, S2, S3), Proprietário (P5)</td>
+</tr>
+<tr>
+<td>Cardápio único, publicação sem parar a casa, backup automático</td>
+<td>Desenvolvedores (D3, D4, D5)</td>
+</tr>
+<tr>
+<td>Histórico guardado e exportável para o contador; prazo de retenção</td>
+<td>Fisco (R4), ANPD (L4)</td>
+</tr>
+<tr>
+<td>Recados realmente anônimos; limites contra abuso e spam</td>
+<td>ANPD (L3), Mal-intencionados (X4, X5)</td>
+</tr>
+<tr>
+<td>Monitoramento do consumo da nuvem</td>
+<td>Fornecedores de tecnologia (N4)</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Could have — desejável, se houver tempo</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Desejo</th>
+<th>Partes interessadas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pedido por voz com IA, com aviso e descarte do áudio</td>
+<td>Clientes do salão (C4), ANPD (L5)</td>
+</tr>
+<tr>
+<td>Recados anônimos</td>
+<td>Clientes do salão (C5)</td>
+</tr>
+<tr>
+<td>Reservas e orçamento de eventos pelo site</td>
+<td>Público do site (S4)</td>
+</tr>
+<tr>
+<td>Página da história e do lazer</td>
+<td>Público do site (S5)</td>
+</tr>
+<tr>
+<td>Pedidos de reposição planejados a partir do histórico</td>
+<td>Fornecedores de insumos (F1, F2, F4)</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Won't have — fora desta versão</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota fiscal eletrônica pelo sistema</td>
+<td>Exige integração com a SEFAZ e certificado digital; continua no processo atual (R5)</td>
+</tr>
+<tr>
+<td>Portal para fornecedores</td>
+<td>Fora do objetivo, que é a operação do salão (F5)</td>
+</tr>
+<tr>
+<td>Assinatura paga de nuvem</td>
+<td>O orçamento exige planos gratuitos nesta versão (N5)</td>
+</tr>
+<tr>
+<td>Desejos dos mal-intencionados</td>
+<td>São bloqueados pelos requisitos de proteção (X1–X5)</td>
+</tr>
+<tr>
+<td>Desejos dos concorrentes</td>
+<td>Não são atendidos; representam o valor negativo do projeto (O1–O5)</td>
+</tr>
+<tr>
+<td>Pagamento online, delivery/retirada e aplicativo instalável</td>
+<td>Mudariam o modelo de operação da casa ou contrariam a simplicidade exigida</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>5. Divulgação do projeto e análise de valor (B2B e B2C)</h2>
+<p>O projeto foi divulgado em um repositório público no GitHub, com página no GitHub Pages (https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/). A análise de valor usou as duas pirâmides de <strong>Elementos do Valor</strong>: a <strong>B2B</strong> (40 elementos), porque o software é "vendido" a uma organização — o próprio restaurante —, e a <strong>B2C</strong> (30 elementos), porque o pedido pela mesa e o site entregam valor diretamente ao cliente do restaurante. Em cada pirâmide foram escolhidos apenas os elementos mais importantes para este cliente.</p>
+<h4>5.1. Pirâmide B2B — o Rancho Aroeira como cliente</h4>
+<p><strong>Compromissos básicos</strong> <em>(table stakes — sem eles o sistema não é aceito)</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Por que foi escolhido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Satisfazer especificações</td>
+<td>O garçom precisa lançar o pedido e ele precisa chegar à cozinha, sempre. Se falhar num sábado cheio, o sistema é abandonado e volta o papel</td>
+</tr>
+<tr>
+<td>Preço aceitável</td>
+<td>Empresa familiar recém-aberta: o sistema deve rodar com custo mensal próximo de zero (serviços de nuvem em planos gratuitos) e celulares que a equipe já tem</td>
+</tr>
+<tr>
+<td>Conformidade regulatória</td>
+<td>Reservas e recados guardam dados pessoais de clientes (LGPD); o histórico de vendas precisa bater com o caixa</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Valor funcional</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Por que foi escolhido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Redução de custos</td>
+<td>Menos pratos refeitos por erro de comanda, menos desperdício e menos tempo gasto somando contas à mão</td>
+</tr>
+<tr>
+<td>Aumento de receitas</td>
+<td>Mesa atendida mais rápido gira mais no almoço de 4 horas; nenhum item consumido fica fora da conta; o site e as reservas trazem clientes novos</td>
+</tr>
+<tr>
+<td>Qualidade do produto</td>
+<td>O ponto da carne e os acompanhamentos chegam à cozinha exatamente como o cliente pediu — numa casa de cortes na pedra, o ponto <strong>é</strong> o produto</td>
+</tr>
+<tr>
+<td>Inovação</td>
+<td>Pedido por voz com IA, que entende o jeito de falar do cliente, num quiosque de beira de estrada — algo raro mesmo em restaurantes grandes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Valor da facilidade de fazer negócios</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Por que foi escolhido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Poupar tempo</td>
+<td>O pedido vai do celular do garçom ao monitor da cozinha sem ninguém andar até lá</td>
+</tr>
+<tr>
+<td>Reduzir esforço</td>
+<td>Fechar a conta vira um clique, com taxa de serviço e forma de pagamento já calculadas; no pico, o pedido por voz deixa o cliente pedir sozinho e o garçom fica livre para servir</td>
+</tr>
+<tr>
+<td>Diminuir problemas</td>
+<td>Fim da comanda perdida, ilegível ou esquecida — a principal dor da operação em papel</td>
+</tr>
+<tr>
+<td>Informação</td>
+<td>KPIs do dia, semana, mês e ano e o histórico de vendas: o dono passa a saber o que vende, quando e quanto</td>
+</tr>
+<tr>
+<td>Transparência</td>
+<td>O dono enxerga em tempo real as mesas abertas, o que cada uma pediu e o que está atrasado</td>
+</tr>
+<tr>
+<td>Organização</td>
+<td>Pedidos em ordem de chegada na cozinha, separados por setor (cozinha e bar)</td>
+</tr>
+<tr>
+<td>Integração</td>
+<td>Garçom, cozinha, caixa, estoque e relatórios trabalham sobre os mesmos dados, sem redigitar</td>
+</tr>
+<tr>
+<td>Simplificação</td>
+<td>Interface com poucos botões e linguagem do dia a dia, para uma equipe com pouca tecnologia; para o cliente, falar é mais simples que navegar num cardápio de 76 itens</td>
+</tr>
+<tr>
+<td>Disponibilidade</td>
+<td>Funciona no celular, sem instalar nada, de qualquer lugar — inclusive para o dono acompanhar de casa</td>
+</tr>
+<tr>
+<td>Configurabilidade</td>
+<td>Cardápio, preços e número de mesas ajustáveis sem mexer no código</td>
+</tr>
+<tr>
+<td>Ajuste cultural</td>
+<td>O sistema deve caber num quiosque rústico de beira de estrada, não exigir que a casa vire um restaurante de shopping</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Valor individual</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Por que foi escolhido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Redução da ansiedade</td>
+<td>O dono deixa de depender da memória e dos papéis para saber se cada mesa foi atendida e cobrada</td>
+</tr>
+<tr>
+<td>Crescimento e desenvolvimento</td>
+<td>A equipe aprende a trabalhar com ferramentas digitais simples, o que aumenta sua qualificação</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Valor inspiracional</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Por que foi escolhido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visão</td>
+<td>O histórico de vendas permite antecipar tendências (dias e pratos mais vendidos, efeito do clima, sazonalidade) e decidir com dados</td>
+</tr>
+<tr>
+<td>Esperança</td>
+<td>Um negócio que acabou de abrir ganha estrutura para crescer sem perder o controle</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Elementos não escolhidos (e por quê):</strong> <em>escalabilidade</em> e <em>alcance</em> — é uma casa só, de 15 mesas, sem plano de rede; <em>expansão da rede</em> e <em>marketability</em> (carreira) — não se aplicam a um negócio familiar; <em>responsabilidade social</em> — o sistema não tem impacto social direto além do próprio negócio.</p>
+<h4>5.2. Pirâmide B2C — o cliente do restaurante</h4>
+<p><strong>Valor funcional</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Por que foi escolhido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Poupar tempo</td>
+<td>Pedir pelo celular da mesa sem esperar o garçom passar, no horário de pico — falando o pedido inteiro de uma vez</td>
+</tr>
+<tr>
+<td>Informar</td>
+<td>Cardápio com fotos e preços, horário com aviso de "aberto agora", rota até o local na rodovia e a comanda da mesa sempre visível</td>
+</tr>
+<tr>
+<td>Reduzir esforço</td>
+<td>Pedir <strong>por voz</strong>, sem procurar item por item no cardápio — importante para quem tem pouca familiaridade com celular; reservar mesa ou pedir orçamento pelo site, sem ligar</td>
+</tr>
+<tr>
+<td>Evitar problemas</td>
+<td>O pedido chega à cozinha como o cliente escolheu (ponto e acompanhamentos), e a conta não traz surpresas</td>
+</tr>
+<tr>
+<td>Variedade</td>
+<td>O cardápio completo à mão, com tamanhos (para 2 ou para 4) e acompanhamentos, ajuda a escolher</td>
+</tr>
+<tr>
+<td>Conectar com outras pessoas</td>
+<td>Mesa com vários celulares compartilha uma só comanda — a família pede junta</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Valor emocional</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Por que foi escolhido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reduzir ansiedade</td>
+<td>Ver a comanda da mesa e o total a qualquer momento; deixar um recado anônimo sem constrangimento</td>
+</tr>
+<tr>
+<td>Design e estética</td>
+<td>O site e o cardápio digital transmitem a identidade rústica da casa (pedra, brasa, aroeira)</td>
+</tr>
+<tr>
+<td>Diversão e entretenimento</td>
+<td>Conversar com um atendente virtual que entende o pedido é uma novidade divertida na mesa; o site mostra o lazer do terreno (espaço kids, pescaria, animais, cavalo), que faz parte da experiência do almoço</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Valor de mudança de vida</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Por que foi escolhido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Afiliação e pertencimento</td>
+<td>A página da história da casa (uma família, um terreno à beira da estrada) aproxima o cliente de um negócio familiar do interior</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Impacto social:</strong> não foi escolhido — o sistema não tem efeito sobre a sociedade além dos clientes e da própria casa.</p>
+<p><strong>Elementos não escolhidos (e por quê):</strong> <em>fazer dinheiro</em> e <em>reduzir custo</em> para o cliente — o preço do prato não muda com o sistema; <em>integrar</em> e <em>organizar</em> a vida do cliente — o uso é pontual, durante o almoço; <em>nostalgia</em>, <em>status</em>, <em>bem-estar</em> e <em>valor terapêutico</em> — vêm da experiência no restaurante, não do software.</p>
+<hr />
+<h2>6. Histórias do usuário</h2>
+<p>Foram escritas <strong>26 histórias do usuário</strong> no formato do modelo da disciplina (<em>quem / o que / por que</em>, mais conversação, confirmação, entrega prevista, onde e estimativa em pontos). A entrega 1 é o núcleo (garçom → cozinha → caixa → histórico), a 2 traz os complementos e a 3 as extensões.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Quem</th>
+<th>O que</th>
+<th>Por que</th>
+<th>Entrega</th>
+<th>Pontos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Garçom</td>
+<td>lançar o pedido da mesa pelo celular</td>
+<td>não precisar ir até a cozinha com a comanda de papel</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Garçom</td>
+<td>marcar o ponto da carne e os acompanhamentos escolhendo em listas</td>
+<td>a cozinha preparar exatamente o que o cliente pediu</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Garçom</td>
+<td>ver quais mesas estão livres, ocupadas ou aguardando pagamento</td>
+<td>saber onde atender primeiro</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Garçom</td>
+<td>lançar um item avulso com nome e preço</td>
+<td>registrar algo que não está no cardápio</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Garçom</td>
+<td>corrigir ou retirar um item da comanda</td>
+<td>acertar o pedido quando o cliente muda de ideia</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Garçom</td>
+<td>fechar a conta da mesa com a taxa de serviço e a forma de pagamento</td>
+<td>o cliente pagar o valor certo</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Garçom</td>
+<td>ver quanto recebi da divisão dos 10% no dia</td>
+<td>conferir minha comissão</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Cozinheiro</td>
+<td>ver os pedidos numa tela em ordem de chegada, aparecendo sozinhos</td>
+<td>preparar na ordem certa sem procurar papel</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Cozinheiro</td>
+<td>ver só os itens da cozinha</td>
+<td>não me confundir com as bebidas, que são do bar</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Cozinheiro</td>
+<td>ser avisado por som quando chega um pedido novo</td>
+<td>não deixar pedido esperando no pico</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Cozinheiro</td>
+<td>ver há quanto tempo cada pedido espera e marcar como pronto</td>
+<td>priorizar os atrasados e avisar que o prato saiu</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Proprietário</td>
+<td>ver as mesas do salão em tempo real com seus pedidos</td>
+<td>acompanhar a operação mesmo de longe</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Proprietário</td>
+<td>fechar a conta no caixa pelo painel</td>
+<td>conferir e cobrar as mesas num só lugar</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Proprietário</td>
+<td>guardar o histórico de vendas e exportar em planilha</td>
+<td>analisar a operação depois</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Proprietário</td>
+<td>ver os KPIs do dia, semana, mês e ano</td>
+<td>saber como o negócio está indo</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Proprietário</td>
+<td>controlar o estoque de insumos com nível mínimo</td>
+<td>não faltar carne nem bebida no fim de semana</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Proprietário</td>
+<td>esconder os valores financeiros com um PIN</td>
+<td>os garçons não verem o faturamento quando usam o painel</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Proprietário</td>
+<td>cadastrar e alterar produtos e preços do cardápio</td>
+<td>manter o cardápio atualizado sem depender do programador</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Cliente do salão</td>
+<td>ver o cardápio com preços pelo celular lendo o QR code da mesa</td>
+<td>escolher com calma</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Cliente do salão</td>
+<td>pedir pelo meu celular</td>
+<td>não esperar o garçom no horário de pico</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Cliente do salão</td>
+<td>acompanhar a comanda da mesa e o total</td>
+<td>saber quanto vou pagar</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Cliente do salão</td>
+<td>pedir por voz, falando como falaria ao garçom</td>
+<td>pedir rápido sem procurar item por item</td>
+<td>3</td>
+<td>8</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Cliente do salão</td>
+<td>deixar um recado anônimo para o dono</td>
+<td>dar minha opinião sem me identificar</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Visitante do site</td>
+<td>saber se a casa está aberta agora e o horário</td>
+<td>não perder a viagem</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Visitante do site</td>
+<td>ver como chegar</td>
+<td>encontrar o restaurante na BR-356</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Visitante do site</td>
+<td>reservar uma mesa ou pedir orçamento de evento</td>
+<td>organizar meu almoço ou comemoração sem ligar</td>
+<td>3</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Total: 84 pontos</strong> — Entrega 1: 32 pontos · Entrega 2: 30 pontos · Entrega 3: 22 pontos.</p>
+<hr />
+<h2>7. Casos de uso</h2>
+<h3>7.1. Diagrama</h3>
+<p><img alt="Diagrama de casos de uso" src="diagrama-casos-de-uso.png" /></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ator</th>
+<th>Tipo</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Garçom</td>
+<td>Pessoa</td>
+<td>Lança pedidos, acompanha as mesas e fecha contas</td>
+</tr>
+<tr>
+<td>Proprietário</td>
+<td>Pessoa</td>
+<td>Gestão da casa. <strong>Especializa o Garçom</strong>: faz tudo o que o garçom faz, mais a gestão</td>
+</tr>
+<tr>
+<td>Cozinheiro</td>
+<td>Pessoa</td>
+<td>Prepara os pedidos que chegam ao monitor da cozinha</td>
+</tr>
+<tr>
+<td>Cliente do Salão</td>
+<td>Pessoa</td>
+<td>Pede e acompanha a comanda pelo celular, lendo o QR code da mesa</td>
+</tr>
+<tr>
+<td>Visitante do Site</td>
+<td>Pessoa</td>
+<td>Consulta informações da casa e faz reservas e pedidos de orçamento</td>
+</tr>
+<tr>
+<td>Serviço de IA</td>
+<td>Sistema externo</td>
+<td>Transcreve e interpreta a fala do cliente no pedido por voz</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ator</th>
+<th>Casos de uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Garçom</td>
+<td>Lançar Pedido da Mesa · Corrigir Comanda · Consultar Situação das Mesas · Fechar Conta · Consultar Comissão</td>
+</tr>
+<tr>
+<td>Proprietário</td>
+<td>Acompanhar Operação ao Vivo · Consultar Indicadores · Exportar Histórico de Vendas · Distribuir Taxa de Serviço · Gerenciar Estoque · Manter Cardápio · Ler Recados · Gerenciar Mesas Conectadas (e, por herança, todos os do Garçom)</td>
+</tr>
+<tr>
+<td>Cozinheiro</td>
+<td>Acompanhar Pedidos da Cozinha · Marcar Pedido como Pronto</td>
+</tr>
+<tr>
+<td>Cliente do Salão</td>
+<td>Entrar na Mesa pelo QR Code · Pedir pela Mesa · Pedir por Voz · Acompanhar Comanda · Enviar Recado Anônimo</td>
+</tr>
+<tr>
+<td>Visitante do Site</td>
+<td>Consultar Horário e Localização · Consultar Cardápio · Solicitar Reserva · Solicitar Orçamento de Evento</td>
+</tr>
+<tr>
+<td>Subfunções</td>
+<td><strong>Montar Item do Cardápio</strong> (tamanho, ponto da carne e acompanhamentos), incluída por <em>Lançar Pedido da Mesa</em> e <em>Pedir pela Mesa</em> · <strong>Autenticar Funcionário</strong>, usada por garçom, proprietário e cozinheiro</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7.2. Casos de uso descritos (um por integrante)</h3>
+<p>Cada integrante descreveu de forma completa um dos maiores casos de uso, no formato expandido (escopo, nível, atores, interessados, pré e pós-condições, garantias, gatilho, cenário principal, fluxos alternativos, requisitos especiais, variações, frequência e questões em aberto):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Integrante</th>
+<th>Caso de uso</th>
+<th>Resumo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>João Paulo Garcia</td>
+<td><a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/casos-de-uso/UC01-Joao-Paulo-Garcia.md">UC01 — Pedir pela Mesa</a></td>
+<td>O cliente lê o QR code, monta os itens e envia o pedido; o preço é sempre calculado pelo sistema</td>
+</tr>
+<tr>
+<td>Gabriel dos Santos Percu Saldanha</td>
+<td><a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/casos-de-uso/UC02-Gabriel-Saldanha.md">UC02 — Lançar Pedido da Mesa</a></td>
+<td>O garçom escolhe a mesa, monta os itens e envia à cozinha e ao bar, separando por setor</td>
+</tr>
+<tr>
+<td>Henrique Gebara</td>
+<td><a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/casos-de-uso/UC03-Henrique-Gebara.md">UC03 — Fechar Conta</a></td>
+<td>Taxa de serviço opcional de 10%, forma de pagamento, registro da venda, baixa de estoque e cupom</td>
+</tr>
+<tr>
+<td>Danilo Santiago Baptista</td>
+<td><a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/casos-de-uso/UC04-Danilo-Baptista.md">UC04 — Pedir por Voz</a></td>
+<td>O cliente fala o pedido; a IA interpreta, pergunta quando há dúvida e nada é enviado sem confirmação</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>8. Gestão do projeto</h2>
+<h3>8.1. Escopo</h3>
+<p><strong>Objetivo do projeto.</strong> Desenvolver e implantar um sistema web de gestão para o Rancho Aroeira, churrascaria de Itaperuna (RJ) com 15 mesas, substituindo a comanda de papel por pedidos digitais que vão direto da mesa à cozinha, e dando ao proprietário informações confiáveis de vendas, estoque e comissões.</p>
+<p><strong>Justificativa.</strong> Hoje os pedidos são anotados em papel e levados à cozinha a pé; erros de comanda, demora e falta de histórico de vendas dificultam a operação e a gestão (ver a <a href="README.md">proposta</a> e os <a href="desejos-partes-interessadas.md">desejos das partes interessadas</a>).</p>
+<p><strong>Entregas do projeto (o que está no escopo):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Entrega</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requisitos e especificação</td>
+<td>Requisitos validados com o proprietário e a equipe; histórias do usuário; diagrama e casos de uso</td>
+</tr>
+<tr>
+<td>Infraestrutura e segurança</td>
+<td>Banco de dados, hospedagem, domínio, login por PIN e perfis de acesso (garçom, cozinha, proprietário)</td>
+</tr>
+<tr>
+<td>Operação do salão</td>
+<td>Cardápio digital; app do garçom (mesas, pedidos, correções); monitor da cozinha e do bar em tempo real</td>
+</tr>
+<tr>
+<td>Gestão e caixa</td>
+<td>Fechamento de conta com taxa de serviço opcional; painel do gestor com indicadores; exportação do histórico; estoque; comissão dos garçons</td>
+</tr>
+<tr>
+<td>Canais do cliente</td>
+<td>Pedido e comanda pelo celular via QR code da mesa; pedido por voz ou texto com IA; site público com horário, localização, cardápio, reservas e orçamentos</td>
+</tr>
+<tr>
+<td>Testes, treinamento e implantação</td>
+<td>Testes em almoços reais, treinamento da equipe e entrada em produção</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fora do escopo:</strong> emissão de nota fiscal eletrônica; pagamento on-line pelo celular; delivery e integração com aplicativos de entrega; aplicativo nativo de loja (o sistema roda no navegador); controle financeiro e contábil completo.</p>
+<p><strong>Critérios de aceitação.</strong> Um almoço inteiro operado só pelo sistema, sem comanda de papel; todo pedido lançado aparece na cozinha em poucos segundos; o fechamento de conta bate com a soma dos itens; o proprietário consegue ver e exportar as vendas do dia.</p>
+<p><strong>Premissas.</strong> O restaurante tem internet Wi-Fi no salão; garçons usam o próprio celular; o proprietário dedica parte do tempo às atividades de requisitos, cadastro do cardápio, testes, treinamento e implantação; hospedagem, banco de dados e o serviço de IA do pedido por voz em planos gratuitos; o grupo usa o Claude Code (plano Max) como assistente de programação durante todo o desenvolvimento.</p>
+<p><strong>Restrições.</strong> Prazo do semestre letivo; orçamento pequeno (negócio familiar); equipe de quatro alunos em tempo parcial; o sistema não pode parar o atendimento durante a implantação.</p>
+<h3>8.2. EAP</h3>
+<p>EAP orientada a entregas, com 6 grupos e 16 pacotes de trabalho (atividades A–P), respeitando a regra dos 100%.</p>
+<p><img alt="EAP" src="eap.png" /></p>
+<h3>8.3. Diagrama de rede</h3>
+<p>Rede de atividades nos nós, com o cálculo das datas mais cedo e mais tarde e das folgas. <strong>Caminho crítico: A → B → C → D → F → K → L → N → O → P — 52 dias úteis.</strong></p>
+<p><img alt="Diagrama de rede" src="diagrama-rede.png" /></p>
+<h3>8.4. Cronograma (linha de base)</h3>
+<p>Início em <strong>17/08/2026</strong> e término previsto em <strong>29/10/2026</strong>, em dias úteis.</p>
+<p><img alt="Gráfico de Gantt" src="gantt.png" /></p>
+<h3>8.5. Recursos e custos</h3>
+<p>Recursos de trabalho (desenvolvedores do grupo e tempo do proprietário), materiais (monitor da cozinha, impressora térmica, placas de QR code) e a assinatura mensal de uma ferramenta de IA para programação (Claude Code, plano Max) durante os três meses do cronograma. Hospedagem e banco de dados em planos gratuitos.</p>
+<p><strong>Orçamento no término (BAC): R$ 18.000,00</strong> — a linha de base de custo para o gerenciamento do valor agregado (EVM). As tabelas completas de rede, cronograma, recursos e custos por atividade estão em <a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/blob/main/planejamento.md">planejamento.md</a>.</p>
+<hr />
+<h2>9. Protótipo navegável (esboço do sistema)</h2>
+<p>Para validar as telas com o proprietário e a equipe antes da implementação completa, o grupo montou um <strong>protótipo navegável</strong> com as interfaces de todos os perfis. Ele roda inteiramente no navegador, publicado no GitHub Pages:</p>
+<p><strong>https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tela</th>
+<th>Perfil</th>
+<th>Caso de uso relacionado</th>
+<th>Endereço</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Site público (início, cardápio, o rancho, eventos, reservas, recados)</td>
+<td>Visitante do site</td>
+<td>Consultar horário e localização, consultar cardápio, solicitar reserva, enviar recado</td>
+<td><a href="https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/">/prototipo/</a></td>
+</tr>
+<tr>
+<td>Cardápio da mesa (via QR code)</td>
+<td>Cliente do salão</td>
+<td>UC01 — Pedir pela Mesa</td>
+<td><a href="https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/cardapio/?mesa=7">/prototipo/cardapio/?mesa=7</a></td>
+</tr>
+<tr>
+<td>App do garçom</td>
+<td>Garçom</td>
+<td>UC02 — Lançar Pedido da Mesa; UC03 — Fechar Conta</td>
+<td><a href="https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/garcom/">/prototipo/garcom/</a></td>
+</tr>
+<tr>
+<td>Monitor da cozinha</td>
+<td>Cozinheiro</td>
+<td>Acompanhar pedidos da cozinha; marcar pedido como pronto</td>
+<td><a href="https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/cozinha/">/prototipo/cozinha/</a></td>
+</tr>
+<tr>
+<td>Painel do gestor (operação ao vivo, caixa, histórico, estoque, financeiro, recados)</td>
+<td>Proprietário</td>
+<td>Acompanhar operação, consultar indicadores, exportar histórico, gerenciar estoque</td>
+<td><a href="https://joaopaulogarciarangel.github.io/EEL873-Rancho-Aroeira/prototipo/admin/login/">/prototipo/admin/login/</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Como usar.</strong> O botão <strong>"Protótipo ▸ telas"</strong>, no canto inferior direito, leva a cada perfil. Nos logins, qualquer e-mail e senha entram; o PIN da área financeira do painel é <strong>1234</strong>. Abrindo o app do garçom e o monitor da cozinha em <strong>abas diferentes do mesmo navegador</strong>, um pedido lançado no garçom aparece na cozinha em tempo real. O botão "Reiniciar dados de exemplo" volta ao estado inicial.</p>
+<p><strong>O que é simulado.</strong> No protótipo não há servidor: o banco de dados e as rotas da aplicação são simulados no próprio navegador (<code>localStorage</code>), com <strong>dados fictícios</strong> de vendas, estoque e recados gerados aleatoriamente. A entrada na mesa é feita pelo endereço <code>?mesa=N</code>, no lugar do QR code assinado da versão final, e o <strong>pedido por voz</strong> ainda não está disponível nesta versão.</p>
+<p><strong>Tecnologia.</strong> Next.js (React + TypeScript) e Tailwind CSS, exportados como site estático. A arquitetura prevista para a versão final mantém as mesmas telas e troca a camada simulada (<code>prototipo/lib/supabase.ts</code> e <code>prototipo/lib/api-simulada.ts</code>) pelo banco de dados em nuvem e pelas rotas no servidor. O código está na pasta <a href="https://github.com/joaopaulogarciarangel/EEL873-Rancho-Aroeira/tree/main/prototipo"><code>prototipo/</code></a> do repositório.</p>
+<hr />
+<h2>10. Conclusão e próximos passos</h2>
+<p>O projeto percorreu o ciclo de engenharia de requisitos e de planejamento: do problema descrito informalmente às partes interessadas e seus desejos, priorizados por MoSCoW; da análise de valor às histórias do usuário e aos casos de uso; e daí ao escopo, à EAP, ao cronograma e ao orçamento. O protótipo fecha o ciclo tornando visíveis as decisões tomadas — o caminho <em>garçom → cozinha → caixa → histórico</em>, o pedido pela mesa e o painel do gestor.</p>
+<p><strong>Próximos passos:</strong> validar o protótipo com o proprietário, os garçons e a cozinha; substituir a camada simulada pelo banco de dados e pelas rotas reais; implementar o pedido por voz com IA; testar em almoços reais (atividade N do cronograma); treinar a equipe e implantar; e acompanhar custo e prazo pelo valor agregado (EVM) em relação ao BAC de R$ 18.000,00.</p></main></body></html>
